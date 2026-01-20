@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Віки 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(180deg, #ffe6f0, #fff);
+    color: #5a2a4a;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 20px;
+    animation: fade 0.7s ease;
+}
+
+.active { display: block; }
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 { font-size: 30px; }
+p { font-size: 18px; line-height: 1.8; }
+
+button {
+    padding: 14px 32px;
+    font-size: 18px;
+    border-radius: 40px;
+    border: none;
+    background: linear-gradient(135deg, #ff7eb3, #ffb3d9);
+    color: white;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 10px 25px rgba(255,126,179,0.4);
+}
+
+button:hover { transform: scale(1.05); }
+
+input {
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 14px;
+    border: 2px solid #ffb3d9;
+    width: 200px;
+    text-align: center;
+}
+
+/* 💖 ХАРАКТЕРИСТИКИ */
+.traits {
+    margin-top: 40px;
+    min-height: 120px;
+}
+
+.trait {
+    font-size: 22px;
+    margin: 12px 0;
+    animation: floatUp 0.6s ease forwards;
+}
+
+@keyframes floatUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🎂 ТОРТ */
+.cake {
+    width: 220px;
+    margin: 40px auto;
+}
+
+.layer {
+    height: 50px;
+    background: #ffb3d9;
+    margin-bottom: 6px;
+    border-radius: 18px;
+}
+
+.candles {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+.candle {
+    width: 10px;
+    height: 32px;
+    background: #ffe066;
+    position: relative;
+}
+
+.flame {
+    width: 14px;
+    height: 14px;
+    background: orange;
+    border-radius: 50%;
+    position: absolute;
+    top: -14px;
+    left: -2px;
+    animation: flicker 0.4s infinite alternate;
+}
+
+@keyframes flicker {
+    to { transform: scale(1.4); opacity: 0.6; }
+}
+
+.off { display: none; }
+
+/* 🎁 ПОДАРУНОК */
+.gift-box {
+    width: 180px;
+    height: 160px;
+    background: linear-gradient(135deg, #ff6fa5, #ff9ecb);
+    border-radius: 22px;
+    margin: 40px auto;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(255,111,165,0.5);
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-6px); }
+}
+
+.photo {
+    display: none;
+    max-width: 320px;
+    margin: 30px auto;
+    animation: pop 0.8s ease;
+}
+
+.photo img {
+    width: 100%;
+    border-radius: 24px;
+    box-shadow: 0 0 35px rgba(255,153,204,0.9);
+}
+
+@keyframes pop {
+    from { transform: scale(0.4); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 -->
+<div class="screen active" id="s1">
+    <h1>✨ Привіт</h1>
+    <p>
+        Сьогодні особливий день.  
+        День, коли у цьому світі  
+        зʼявилася дуже важлива людина 💖
+    </p>
+    <button onclick="go(2)">Почати квест</button>
+</div>
+
+<!-- 2 -->
+<div class="screen" id="s2">
+    <h1>🔐 Перший крок</h1>
+    <p>Введи дату свого народження</p>
+    <input id="dateInput">
+    <br>
+    <button onclick="checkDate()">Далі</button>
+</div>
+
+<!-- 3 -->
+<div class="screen" id="s3">
+    <h1>🧩 Маленька загадка</h1>
+    <p>Анаграмa твого імені:</p>
+    <b>АКІВ</b><br><br>
+    <input id="nameInput">
+    <br>
+    <button onclick="checkName()">Далі</button>
+</div>
+
+<!-- 🆕 4 -->
+<div class="screen" id="s4">
+    <h1>ТИ 💖</h1>
+    <p>Натискай і дізнавайся</p>
+
+    <div class="traits" id="traits"></div>
+
+    <button onclick="showTrait()">Натисни ✨</button>
+    <br>
+    <button id="nextBtn" style="display:none" onclick="go(5)">Продовжити</button>
+</div>
+
+<!-- 5 -->
+<div class="screen" id="s5">
+    <h1>🎂 Святковий момент</h1>
+    <p>Загадай бажання і задуй свічки ✨</p>
+
+    <div class="cake">
+        <div class="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="layer"></div>
+        <div class="layer"></div>
+        <div class="layer"></div>
+    </div>
+
+    <button onclick="blow()">Задмухнути</button>
+</div>
+
+<!-- 6 -->
+<div class="screen" id="s6">
+    <h1>🎁 Твій подарунок</h1>
+    <p>Натисни, щоб відкрити ✨</p>
+
+    <div class="gift-box" onclick="openGift()"></div>
+
+    <div class="photo" id="photo">
+        <img src="vika.jpg">
+        <p>
+            Нехай у твоєму житті  
+            завжди буде любов, тепло  
+            і віра в себе 💖  
+            <br><br>
+            Ти цього заслуговуєш ✨
+        </p>
+    </div>
+</div>
+
+<script>
+let traits = [
+    "ніжна 💗",
+    "добра ☀️",
+    "щира ✨",
+    "та, яку неможливо не любити 💖",
+    "справді особлива 🌸"
+];
+let traitIndex = 0;
+
+function go(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('s' + n).classList.add('active');
+}
+
+function checkDate() {
+    if (dateInput.value.trim() !== "") go(3);
+    else alert("Введи дату 💕");
+}
+
+function checkName() {
+    if (nameInput.value.toLowerCase() === "віка") go(4);
+    else alert("Подумай ще 😉");
+}
+
+function showTrait() {
+    if (traitIndex < traits.length) {
+        const div = document.createElement("div");
+        div.className = "trait";
+        div.textContent = traits[traitIndex];
+        document.getElementById("traits").appendChild(div);
+        traitIndex++;
+        if (traitIndex === traits.length) {
+            document.getElementById("nextBtn").style.display = "inline-block";
+        }
+    }
+}
+
+function blow() {
+    document.querySelectorAll('.flame').forEach(f => f.classList.add('off'));
+    go(6);
+}
+
+function openGift() {
+    document.querySelector('.gift-box').style.display = "none";
+    document.getElementById('photo').style.display = "block";
+}
+</script>
+
+</body>
+</html>
